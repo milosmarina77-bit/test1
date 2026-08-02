@@ -1,0 +1,49 @@
+name: my 3 jobs
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print hello
+        run: echo "Hello"
+
+      - name: print ubuntu version
+        run: cat /etc/os-release
+
+      - name: print commit SHA
+        run: echo "Commit SHA: ${{ github.sha }}"
+
+  job2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v3
+
+      - name: print all files in repo
+        run: ls -la
+
+      - name: print file contents
+        run: |
+          cat 1.txt
+          cat 2.txt
+
+      - name: run test.sh
+        run: bash test.sh
+
+  job3:
+    runs-on: ubuntu-latest
+    env:
+      FIRST_NAME: "Marina"
+    steps:
+      - name: print first name
+        run: echo "First Name: $FIRST_NAME"
+
+      - name: print last name
+        run: |
+          LAST_NAME="Miloslavsky"
+          echo "Last Name: $LAST_NAME"
